@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Developer Tools</title>
+
+    <!-- Font + CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Dev.css" />
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+    <div class="logo">Tools</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="DeveloperTools.html" class="active">Developer Tools</a>
+        <a href="personal.html">Personal Page</a>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h1>Developer Tools & Tech Stack</h1>
+    <p class="subtitle">Discover how this entire platform is built!</p>
+</section>
+
+<!-- Info Section -->
+<section class="info-section">
+    <div class="info-box" data-delay="0">✅ We built this platform using <span>HTML5</span> for structure and markup.</div>
+    <div class="info-box" data-delay="1">🎨 Beautiful UI styling is handled with <span>CSS3</span> and <span>Bootstrap</span>.</div>
+    <div class="info-box" data-delay="2">⚙️ Interactive behavior and code editor are powered by <span>JavaScript</span> and <span>CodeMirror</span>.</div>
+    <div class="info-box" data-delay="3">🔧 Server-side processing is done using <span>Java Servlet</span> (JSP & Servlet backend).</div>
+    <div class="info-box" data-delay="4">🗄️ Data storage is managed using <span>MySQL Database</span>.</div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <p>&copy; 2025 MyCode Platform. Built with 💻 and ☕.</p>
+</footer>
+
+<!-- Scroll Reveal Script -->
+<script>
+    const boxes = document.querySelectorAll('.info-box');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    boxes.forEach(box => observer.observe(box));
+</script>
+
+</body>
+</html>

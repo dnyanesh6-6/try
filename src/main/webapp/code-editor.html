@@ -1,0 +1,175 @@
+
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8" />-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>-->
+<!--    <title>Compiler Project</title>-->
+<!--    <link rel="stylesheet" href="code-editor.css" />-->
+<!--    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet" />-->
+
+<!--    &lt;!&ndash; CodeMirror CSS &ndash;&gt;-->
+<!--    <link-->
+<!--            rel="stylesheet"-->
+<!--            href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/codemirror.min.css"-->
+<!--    />-->
+<!--    &lt;!&ndash; CSS for dark theme code editor&ndash;&gt;-->
+<!--    <link-->
+<!--            rel="stylesheet"-->
+<!--            href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/theme/dracula.min.css"-->
+<!--    />-->
+
+
+<!--</head>-->
+<!--<body>-->
+
+<!--&lt;!&ndash; Navbar &ndash;&gt;-->
+<!--<nav class="navbar">-->
+<!--    <div class="logo">Compiler Project</div>-->
+<!--    <ul class="nav-links">-->
+<!--        <li><a href="index.html">Home</a></li>-->
+<!--        <li><a href="DeveloperTools.html">Devloper Tools</a></li>-->
+<!--        <li><a href="#">About us</a></li>-->
+<!--    </ul>-->
+<!--</nav>-->
+
+<!--&lt;!&ndash; Used this to give fake div at back of navbar &ndash;&gt;-->
+<!--<div class="nav-spacer"></div>-->
+
+<!--&lt;!&ndash; Hero Section &ndash;&gt;-->
+<!--<section class="hero-text">-->
+<!--    <h1>Online Code Editor</h1>-->
+<!--    <p>Create your Own Story!!</p>-->
+<!--</section>-->
+
+<!--&lt;!&ndash; Main Section &ndash;&gt;-->
+<!--<main class="main-section">-->
+<!--    &lt;!&ndash; Code Input &ndash;&gt;-->
+<!--    <div class="code-input">-->
+<!--        <h2>Code Input</h2>-->
+<!--        <div class="code-editor-wrapper">-->
+<!--            <div class="run-button-wrapper">-->
+<!--                <button id="runCodeBtn">Run Code</button>-->
+<!--            </div>-->
+
+<!--            &lt;!&ndash; hidden textarea (for form-fallback/accessibility) &ndash;&gt;-->
+<!--            <textarea id="codeInput" placeholder="Write your C code here..." style="display: none;"></textarea>-->
+<!--            &lt;!&ndash; CodeMirror will mount here &ndash;&gt;-->
+<!--            <div id="codeMirrorContainer"></div>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Output &ndash;&gt;-->
+<!--    <div class="code-output">-->
+<!--        <h2>Output</h2>-->
+<!--        <div id="outputBox">Your output will appear here...</div>-->
+<!--    </div>-->
+<!--</main>-->
+
+<!--&lt;!&ndash; CodeMirror core &ndash;&gt;-->
+<!--<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/codemirror.min.js"></script>-->
+
+<!--&lt;!&ndash; Language mode for Java &ndash;&gt;-->
+<!--<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/mode/clike/clike.min.js"></script>-->
+
+<!--&lt;!&ndash; Addon: Editing helpers &ndash;&gt;-->
+<!--<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/addon/edit/closebrackets.min.js"></script>-->
+<!--<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/addon/edit/matchbrackets.min.js"></script>-->
+<!--<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/addon/edit/closetag.min.js"></script>-->
+
+<!--&lt;!&ndash; Addon: Selection &ndash;&gt;-->
+<!--<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/addon/selection/active-line.min.js"></script>-->
+
+<!--<script src="compiler.js"></script>-->
+
+
+<!--&lt;!&ndash; Your JS last &ndash;&gt;-->
+
+
+
+<!--</body>-->
+<!--</html>-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Compiler Project</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet" />
+
+    <!-- CodeMirror CSS -->
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/codemirror.min.css"
+    />
+    <!-- CodeMirror Dracula Theme -->
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/theme/dracula.min.css"
+    />
+
+    <!-- Your Custom CSS -->
+    <link rel="stylesheet" href="code-editor.css" />
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Compiler Project</div>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="DeveloperTools.html">Developer Tools</a></li>
+        <li><a href="#">About us</a></li>
+    </ul>
+</nav>
+
+<div class="nav-spacer"></div>
+
+<section class="hero-text">
+    <h1>Online Code Editor</h1>
+    <p>Create your Own Story!!</p>
+</section>
+
+<main class="main-section">
+    <!-- Code Input -->
+    <div class="code-input">
+        <h2>Code Input</h2>
+        <div class="code-editor-wrapper">
+            <div class="run-button-wrapper">
+                <button id="runCodeBtn">Run Code</button>
+            </div>
+
+            <!-- Hidden textarea fallback -->
+            <textarea id="codeInput" style="display:none;"></textarea>
+
+            <!-- CodeMirror Editor will mount here -->
+            <div id="codeMirrorContainer"></div>
+        </div>
+    </div>
+
+    <!-- Output Terminal -->
+    <div class="code-output">
+        <h2>Output</h2>
+        <pre id="outputBox" tabindex="0" spellcheck="false"></pre>
+    </div>
+</main>
+
+<!-- CodeMirror JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/mode/clike/clike.min.js"></script>
+
+
+<!-- Addon: Editing helpers -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/addon/edit/matchbrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/addon/edit/closetag.min.js"></script>
+
+<!-- Addon: Selection -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/addon/selection/active-line.min.js"></script>
+<!-- Your compiler.js (updated below) -->
+<script src="compiler.js"></script>
+
+</body>
+</html>
